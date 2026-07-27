@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovate India - learning portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;scroll-behavior:smooth}
+body{background:#f4f7fb;color:#222}
+header{position:sticky;top:0;background:#0d47a1;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 8%;z-index:1000}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#ffd54f}
+.hero{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80") center/cover;color:#fff;padding:20px}
+.hero h1{font-size:52px}
+.hero p{max-width:800px;margin:20px auto;font-size:20px;line-height:1.6}
+.btn{padding:12px 24px;border:none;border-radius:6px;background:#ff9800;color:#fff;font-size:17px;cursor:pointer}
+section{padding:70px 8%}
+h2{text-align:center;color:#0d47a1;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.15);cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.counter-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.counter{background:#0d47a1;color:#fff;text-align:center;padding:25px;border-radius:10px}
+.counter h3{font-size:38px}
+.contact input,.contact textarea{width:100%;padding:12px;margin:10px 0;border:1px solid #bbb;border-radius:6px}
+footer{background:#0d47a1;color:#fff;text-align:center;padding:20px}
+.dark{background:#111;color:#eee}
+.dark header,.dark footer{background:#000}
+.dark .card{background:#222;color:#fff}
+@media(max-width:768px){
+header{flex-direction:column}
+nav{margin-top:10px}
+.hero h1{font-size:36px}
+.hero p{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Innovate India</h2>
+<nav>
+<a href="#about">About</a>
+<a href="#innovation">Innovation</a>
+<a href="#resources">Resources</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Industry • Innovation • Infrastructure</h1>
+<p>SDG 9 focuses on building resilient infrastructure, promoting sustainable industries and encouraging innovation for a smarter future.</p>
+<button class="btn" onclick="toggleMode()">🌙 Dark Mode</button>
+</section>
+
+<section id="about">
+<h2>About SDG 9</h2>
+<p style="text-align:center;max-width:900px;margin:auto;line-height:1.8">
+This project spreads awareness about Sustainable Development Goal 9. Innovation and modern technology improve industries, create jobs and build better infrastructure for society.
+</p>
+</section>
+
+<section id="innovation">
+<h2>Innovation Areas</h2>
+<div class="grid">
+<div class="card" onclick="openRes('ai')"><h3>🤖 Artificial Intelligence</h3><p>Learn AI fundamentals.</p></div>
+<div class="card" onclick="openRes('iot')"><h3>🌐 Internet of Things</h3><p>Connect smart devices.</p></div>
+<div class="card" onclick="openRes('robotics')"><h3>🦾 Robotics</h3><p>Automation and robots.</p></div>
+<div class="card" onclick="openRes('web')"><h3>💻 Web Development</h3><p>Build websites using HTML, CSS & JS.</p></div>
+<div class="card" onclick="openRes('cloud')"><h3>☁️ Cloud Computing</h3><p>Modern cloud technologies.</p></div>
+<div class="card" onclick="openRes('cyber')"><h3>🔐 Cyber Security</h3><p>Protect systems and data.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Our Impact</h2>
+<div class="counter-box">
+<div class="counter"><h3 id="c1">0</h3><p>Innovation Ideas</p></div>
+<div class="counter"><h3 id="c2">0</h3><p>Industries</p></div>
+<div class="counter"><h3 id="c3">0</h3><p>Students Inspired</p></div>
+</div>
+</section>
+
+<section id="resources">
+<h2>Learning Resources</h2>
+<div class="grid">
+<div class="card" onclick="openRes('ai')"><h3>AI Playlist</h3><p>Free YouTube Course</p></div>
+<div class="card" onclick="openRes('iot')"><h3>IoT Playlist</h3><p>Free YouTube Course</p></div>
+<div class="card" onclick="openRes('web')"><h3>Web Development</h3><p>Free YouTube Course</p></div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<input id="name" placeholder="Your Name">
+<input id="email" type="email" placeholder="Email">
+<textarea id="msg" rows="5" placeholder="Message"></textarea>
+<button class="btn" onclick="submitForm()">Submit</button>
+</section>
+
+<footer>
+<p><b>Social Internship Project</b></p>
+<p>Domain: Web Development</p>
+<p>SDG 9: Industry, Innovation and Infrastructure</p>
+</footer>
+
+<script>
+function toggleMode(){document.body.classList.toggle("dark");}
+
+function openRes(t){
+const links={
+ai:"https://www.youtube.com/results?search_query=Artificial+Intelligence+for+Beginners",
+iot:"https://www.youtube.com/results?search_query=Internet+of+Things+Full+Course",
+robotics:"https://www.youtube.com/results?search_query=Robotics+Tutorial",
+web:"https://www.youtube.com/results?search_query=HTML+CSS+JavaScript+Full+Course",
+cloud:"https://www.youtube.com/results?search_query=Cloud+Computing+Tutorial",
+cyber:"https://www.youtube.com/results?search_query=Cyber+Security+Full+Course"
+};
+window.open(links[t],"_blank");
+}
+
+function animate(id,target){
+let n=0;
+let x=setInterval(()=>{
+n++;
+document.getElementById(id).innerHTML=n+"+";
+if(n>=target) clearInterval(x);
+},20);
+}
+animate("c1",120);
+animate("c2",50);
+animate("c3",1000);
+
+function submitForm(){
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+if(name==""||email==""){
+alert("Please fill all required fields.");
+return;
+}
+alert("Thank you, "+name+"! Your response has been submitted.");
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("msg").value="";
+}
+</script>
+
+</body>
+</html>
